@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Begriffstrainer · NaTech 8 · Kapitel 5</title>
+<style>
+:root{
+  --ink:#111; --paper:#fff; --bg:#FAD900; --muted:#555;
+  --ok:#1f9d55; --okbg:#dcf5e5; --bad:#d63a2b; --badbg:#fde3df; --mid:#e8a400; --midbg:#fff1c7;
+  --c51:#FAD900; --c52:#A6CD02; --c53:#35C4CA; --c54:#FFA300; --c55:#00A7EB; --c56:#FF7EB9; --c57:#C9A0FF; --c58:#FFD84D; --c59:#7ED957;
+  --head:"Arial Black","Avenir Next","Helvetica Neue",Arial,system-ui,sans-serif;
+  --body:-apple-system,"Segoe UI",Helvetica,Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(rgba(0,0,0,.13) 1.2px,transparent 1.3px);background-size:9px 9px;
+  min-height:100vh;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:16px 14px 60px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.logo{font-family:var(--head);font-weight:900;font-size:26px;line-height:1.05;background:var(--paper);border:3px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);padding:8px 14px;transform:rotate(-1.5deg)}
+.logo small{display:block;font-family:var(--body);font-weight:700;font-size:13px;letter-spacing:.02em}
+.spacer{flex:1}
+.panel{background:var(--paper);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:18px;margin-bottom:18px}
+h2{font-family:var(--head);font-weight:900;font-size:22px;margin:0 0 10px}
+h3{font-family:var(--head);font-weight:900;font-size:17px;margin:14px 0 8px}
+.btn{border:3px solid var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);padding:10px 16px;min-height:46px;font-weight:700;border-radius:0;
+  transition:transform .06s, box-shadow .06s}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.small{padding:6px 10px;min-height:38px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+nav.tabs button{border:3px solid var(--ink);background:var(--paper);padding:10px 14px;min-height:48px;font-family:var(--head);font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2.5px solid var(--ink);padding:6px 10px;min-height:42px;background:#fff;font-weight:700;font-size:15px;opacity:.55}
+.chip[aria-pressed="true"]{opacity:1;box-shadow:2px 2px 0 var(--ink)}
+.chip .dot{display:inline-block;width:12px;height:12px;border:2px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.hint{font-size:15px;color:var(--muted)}
+.tag{display:inline-block;border:2px solid var(--ink);padding:1px 7px;font-size:13px;font-weight:800;margin-right:6px}
+.hidden{display:none!important}
+
+/* Zuordnen */
+.match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:12px}
+.col{display:flex;flex-direction:column;gap:10px}
+.card{border:3px solid var(--ink);background:#fff;padding:12px;text-align:left;min-height:54px;box-shadow:3px 3px 0 var(--ink);font-size:16px}
+.card.term{font-weight:800;font-family:var(--head);font-size:16px}
+.card.sel{background:#fff7b0;outline:3px dashed var(--ink);outline-offset:3px}
+.card.done{background:var(--okbg);border-color:var(--ok);box-shadow:none;color:#225;cursor:default}
+.card.wrong{animation:shake .35s;background:var(--badbg)}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.score{font-family:var(--head);font-size:18px}
+
+/* Definieren */
+.bigterm{font-family:var(--head);font-weight:900;font-size:32px;line-height:1.1;margin:4px 0 6px}
+textarea{width:100%;min-height:130px;border:3px solid var(--ink);padding:12px;font-size:17px;resize:vertical;background:#fffef5}
+.box{border:3px solid var(--ink);padding:12px 14px;margin-top:12px;background:#fff}
+.box.model{background:#eef9ff}
+.box.tips{background:var(--midbg)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #bbb}
+.check:last-child{border-bottom:0}
+.check input{width:26px;height:26px;flex:none;margin-top:1px;accent-color:#111}
+.auto{font-size:12px;font-weight:800;border:2px solid var(--ok);color:var(--ok);padding:0 5px;margin-left:6px;white-space:nowrap}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.rate .btn{font-size:15px}
+.rate .r0{background:var(--badbg)} .rate .r1{background:var(--midbg)} .rate .r2{background:var(--okbg)}
+
+/* Grössen */
+.qcard{text-align:center}
+.qbig{font-family:var(--head);font-weight:900;font-size:40px;margin:6px 0 2px;line-height:1.1}
+.qlabel{font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.opts .btn{font-size:18px;min-height:56px}
+.opts .btn.ok{background:var(--okbg);border-color:var(--ok)}
+.opts .btn.no{background:var(--badbg);border-color:var(--bad)}
+.step{margin-top:12px;text-align:left}
+.feedback{border:3px solid var(--ink);padding:10px 12px;margin-top:12px;text-align:left}
+.feedback.good{background:var(--okbg)} .feedback.badf{background:var(--badbg)}
+table.t{border-collapse:collapse;width:100%;font-size:16px}
+table.t th,table.t td{border:2px solid var(--ink);padding:7px 9px;text-align:left}
+table.t th{background:var(--ink);color:#fff}
+sub{font-size:.7em}
+
+/* Fortschritt */
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 60px;gap:10px;align-items:center;font-size:15px}
+.track{height:18px;border:2.5px solid var(--ink);background:#fff;position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;letter-spacing:.06em;word-break:break-all;background:#fffef5;border:3px dashed var(--ink);padding:10px;user-select:all;-webkit-user-select:all}
+input[type=text]{border:3px solid var(--ink);padding:10px;min-height:46px;width:100%;background:#fffef5}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;font-weight:700;z-index:9;max-width:90vw;text-align:center}
+.gl dt{font-family:var(--head);font-weight:900;margin-top:10px}
+.gl dd{margin:2px 0 0 0}
+@media (max-width:640px){
+  .match{grid-template-columns:1fr}
+  .bar{grid-template-columns:100px 1fr 46px}
+  .bigterm{font-size:26px}
+  .rate{grid-template-columns:1fr}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr)}
+  .chip .nm{display:none}
+}
+@media print{
+  body{background:#fff}
+  header.top,nav.tabs,.noprint,.toast{display:none!important}
+  .panel{box-shadow:none;border:1px solid #000}
+  section{display:none!important}
+  section#tab-export{display:block!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Begriffstrainer<small>NaTech 8 · Kap. 5 · Kräfte, Arbeit und Leistung</small></div>
+    <div class="spacer"></div>
+    <button class="btn small" id="btnSave" title="Speicherstand">💾 Speicherstand</button>
+  </header>
+
+  <div class="panel noprint">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <strong>Welche Unterkapitel willst du üben?</strong>
+      <span class="row"><button class="btn small" id="allOn">alle</button><button class="btn small" id="allOff">keines</button></span>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="zuordnen" aria-selected="true">① Zuordnen</button>
+    <button role="tab" data-tab="definieren" aria-selected="false">② Selber definieren</button>
+    <button role="tab" data-tab="groessen" aria-selected="false">③ Grösse · Zeichen · Einheit</button>
+    <button role="tab" data-tab="glossar" aria-selected="false">Nachschlagen</button>
+    <button role="tab" data-tab="export" aria-selected="false">Meine Definitionen</button>
+    <button role="tab" data-tab="stand" aria-selected="false">Fortschritt</button>
+  </nav>
+
+  <!-- ① ZUORDNEN -->
+  <section id="tab-zuordnen" class="panel">
+    <h2>Zuordnen</h2>
+    <p class="hint">Tippe links einen Begriff an und dann rechts die passende Erklärung. Begriffe, die du schon sicher kannst, kommen seltener.</p>
+    <div class="row" style="justify-content:space-between;margin:8px 0 12px">
+      <span class="score" id="mScore"></span>
+      <button class="btn small" id="mNew">Neue Runde ↻</button>
+    </div>
+    <div class="match">
+      <div class="col" id="mTerms"></div>
+      <div class="col" id="mDefs"></div>
+    </div>
+    <div id="mDone" class="feedback good hidden"></div>
+  </section>
+
+  <!-- ② DEFINIEREN -->
+  <section id="tab-definieren" class="panel hidden">
+    <h2>Selber definieren</h2>
+    <p class="hint">Erkläre den Begriff in eigenen Worten. Danach vergleichst du mit der Musterlösung und schätzt dich selbst ein.</p>
+    <div id="dCard">
+      <div><span class="tag" id="dTag"></span><span class="muted" id="dBox"></span></div>
+      <div class="bigterm" id="dTerm"></div>
+      <label for="dText" class="muted" style="font-size:15px">Meine Definition:</label>
+      <textarea id="dText" placeholder="Schreibe hier deine Erklärung …" autocomplete="off" autocapitalize="sentences"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="dTip">💡 Tipp</button>
+        <button class="btn primary" id="dShow">Vergleichen</button>
+        <span class="spacer"></span>
+        <button class="btn small" id="dSkip">Anderer Begriff ↷</button>
+      </div>
+      <div class="box tips hidden" id="dTips"></div>
+      <div id="dResult" class="hidden">
+        <div class="box model"><strong>Musterlösung (nach NaTech 8):</strong><br><span id="dModel"></span></div>
+        <div class="box">
+          <strong>Kernpunkte – was davon steckt in deiner Definition?</strong>
+          <div class="hint">Häkchen mit «erkannt?» hat das Programm in deinem Text gefunden. Prüfe selbst, ob es wirklich stimmt.</div>
+          <div id="dChecks"></div>
+        </div>
+        <div class="rate">
+          <button class="btn r0" data-rate="0">✗ Noch nicht</button>
+          <button class="btn r1" data-rate="1">≈ Teilweise</button>
+          <button class="btn r2" data-rate="2">✓ Gewusst</button>
+        </div>
+      </div>
+    </div>
+    <div id="dEmpty" class="hidden feedback">Wähle oben mindestens ein Unterkapitel aus.</div>
+  </section>
+
+  <!-- ③ GRÖSSEN -->
+  <section id="tab-groessen" class="panel hidden">
+    <h2>Grösse · Formelzeichen · Einheit</h2>
+    <p class="hint">Zu jeder physikalischen Grösse gehören ein Formelzeichen und eine Einheit. Achtung vor den Fallen: Gleiche Buchstaben können Verschiedenes bedeuten!</p>
+    <div class="row" style="justify-content:space-between;margin:8px 0">
+      <span class="score" id="gScore"></span>
+      <button class="btn small" id="gTable">Merktabelle anzeigen</button>
+    </div>
+    <div class="qcard" id="gCard"></div>
+    <div id="gTableBox" class="hidden" style="margin-top:14px"></div>
+  </section>
+
+  <!-- GLOSSAR -->
+  <section id="tab-glossar" class="panel hidden">
+    <h2>Nachschlagen</h2>
+    <p class="hint">Alle Begriffe der gewählten Unterkapitel mit Musterdefinition.</p>
+    <dl class="gl" id="glossar"></dl>
+  </section>
+
+  <!-- EXPORT -->
+  <section id="tab-export" class="panel hidden">
+    <h2>Meine Definitionen</h2>
+    <p class="hint noprint">Hier stehen alle Definitionen, die du selbst geschrieben hast. Du kannst sie kopieren und z.&nbsp;B. in GoodNotes einfügen, als Textdatei speichern oder drucken (auch als PDF).</p>
+    <div class="row noprint" style="margin:10px 0 14px">
+      <button class="btn" id="eCopy">📋 Alles kopieren</button>
+      <button class="btn" id="eTxt">⬇︎ Als Textdatei</button>
+      <button class="btn" id="ePrint">🖨 Drucken / PDF</button>
+    </div>
+    <div id="eList"></div>
+  </section>
+
+  <!-- FORTSCHRITT / SPEICHERSTAND -->
+  <section id="tab-stand" class="panel hidden">
+    <h2>Fortschritt</h2>
+    <div class="bars" id="bars"></div>
+    <h3>Speicherstand</h3>
+    <p class="hint">Dein Fortschritt wird auf diesem Gerät gespeichert. Damit nichts verloren geht (anderes iPad, Verlauf gelöscht), sichere ihn hier.</p>
+    <div class="box">
+      <strong>A) Code</strong> <span class="hint">– speichert deinen Lernstand (ohne deine geschriebenen Texte). Schreib ihn ab oder mach ein Foto.</span>
+      <div class="code" id="sCode" style="margin:8px 0"></div>
+      <div class="row"><button class="btn small" id="sCopy">Code kopieren</button></div>
+      <label for="sIn" style="display:block;margin-top:12px;font-weight:700">Code eingeben und laden:</label>
+      <div class="row" style="flex-wrap:nowrap"><input type="text" id="sIn" placeholder="K5A-…" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="sLoad">Laden</button></div>
+    </div>
+    <div class="box">
+      <strong>B) Datei (JSON)</strong> <span class="hint">– speichert alles, auch deine geschriebenen Definitionen.</span>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" id="jSave">⬇︎ Datei speichern</button>
+        <label class="btn" for="jFile" style="display:inline-flex;align-items:center">⬆︎ Datei laden</label>
+        <input type="file" id="jFile" accept=".json,application/json" class="hidden">
+      </div>
+    </div>
+    <div class="box">
+      <strong>Neu beginnen</strong>
+      <div class="row" style="margin-top:8px"><button class="btn small" id="sReset">Alles zurücksetzen</button></div>
+    </div>
+  </section>
+</div>
+
+<script>
+"use strict";
+/* ================= DATEN =================
+   Neue Begriffe IMMER hinten anhängen (Reihenfolge = Speicherstand-Code). */
+const CHAPTERS = [
+  {id:"5.1", name:"Kräfte und ihre Wirkungen", c:"var(--c51)"},
+  {id:"5.2", name:"Die Gewichtskraft",          c:"var(--c52)"},
+  {id:"5.3", name:"Reibungskräfte",             c:"var(--c53)"},
+  {id:"5.4", name:"Wie Kräfte wirken",          c:"var(--c54)"},
+  {id:"5.5", name:"Kräfte lassen sich zerlegen",c:"var(--c55)"},
+  {id:"5.6", name:"Kraft und Gegenkraft",       c:"var(--c56)"},
+  {id:"5.7", name:"Kraft sparen",               c:"var(--c57)"},
+  {id:"5.8", name:"Energie und Arbeit",         c:"var(--c58)"},
+  {id:"5.9", name:"Leistung",                   c:"var(--c59)"}
+];
+// k: Kernpunkte [Text für Checkliste, Tipp-Frage, Schlüsselwörter (Wortanfänge)]
+const TERMS = [
+ {t:"Kraft", ch:"5.1",
+  def:"Kräfte bewirken, dass sich Körper verformen oder dass sich ihre Bewegung ändert. Kräfte werden in Newton (N) gemessen.",
+  kurz:"Bewirkt, dass sich ein Körper verformt oder seine Bewegung ändert.",
+  k:[["Körper werden verformt","Was kann mit der Form eines Körpers passieren?",["verform","form","eindr","dell","quetsch","bieg"]],
+     ["Bewegung ändert sich (schneller, langsamer, Richtung)","Was passiert mit der Bewegung?",["beweg","schnell","langsam","brems","beschleun","richtung"]],
+     ["Einheit Newton (N)","In welcher Einheit misst man sie?",["newton"," n "]]]},
+ {t:"Verformung", ch:"5.1",
+  def:"Wenn eine Kraft auf einen Körper wirkt, kann sich seine Form verändern. Das ist eine Wirkung von Kräften. Bleibt die Form verändert, spricht man von plastischer Verformung.",
+  kurz:"Wirkung einer Kraft: Ein Körper verändert seine Form.",
+  k:[["Wirkung einer Kraft","Wodurch entsteht sie?",["kraft","kräft"]],
+     ["Form des Körpers verändert sich","Was verändert sich am Körper?",["form","gestalt","eindr","bieg","dell"]]]},
+ {t:"Bewegungsänderung", ch:"5.1",
+  def:"Wirkung einer Kraft: Ein Körper wird schneller (beschleunigt), langsamer (abgebremst) oder ändert seine Bewegungsrichtung.",
+  kurz:"Wirkung einer Kraft: schneller, langsamer oder andere Richtung.",
+  k:[["Wirkung einer Kraft","Wodurch entsteht sie?",["kraft","kräft"]],
+     ["schneller / langsamer werden","Was kann mit der Geschwindigkeit passieren?",["schnell","langsam","beschleun","brems","geschwind"]],
+     ["Richtung ändert sich","Was kann ausser dem Tempo noch ändern?",["richtung","kurve","ablenk","umlenk"]]]},
+ {t:"Körper (in der Physik)", ch:"5.1",
+  def:"In der Physik ist ein Körper alles, was eine Masse und ein Volumen hat. Körper können fest, flüssig oder gasförmig sein, z. B. Gegenstände oder Personen.",
+  kurz:"Alles, was eine Masse und ein Volumen hat – fest, flüssig oder gasförmig.",
+  k:[["hat eine Masse","Was hat jeder Körper (gemessen in kg)?",["masse","schwer","kg","kilo"]],
+     ["hat ein Volumen","Was braucht jeder Körper (Platz)?",["volumen","platz","raum"]],
+     ["fest, flüssig oder gasförmig","In welchen Zuständen gibt es Körper?",["fest","flüssig","fluessig","gas"]]]},
+ {t:"Gewichtskraft", ch:"5.2",
+  def:"Die Gewichtskraft ist die Anziehungskraft der Erde (oder eines anderen Himmelskörpers) auf einen Körper. Sie wirkt immer in Richtung Erdmittelpunkt, wird in Newton gemessen und ist von Ort zu Ort verschieden.",
+  kurz:"Anziehungskraft der Erde auf einen Körper; wirkt Richtung Erdmittelpunkt.",
+  k:[["Anziehungskraft der Erde / eines Planeten","Wer zieht hier an wem?",["anzieh","erde","planet","gravitation","schwerkraft"]],
+     ["wirkt Richtung Erdmittelpunkt","In welche Richtung wirkt sie?",["mittelpunkt","zentrum","nach unten","senkrecht","richtung erde"]],
+     ["Einheit Newton (N)","In welcher Einheit wird sie gemessen?",["newton"," n "]],
+     ["ist ortsabhängig (Mond, Jupiter …)","Ist sie überall gleich gross?",["ort","mond","jupiter","planet","überall","ueberall","verschieden","unterschied"]]]},
+ {t:"Masse", ch:"5.2",
+  def:"Die Masse gibt an, wie schwer und träge ein Körper ist. Sie wird in Gramm (g) oder Kilogramm (kg) angegeben und ist überall gleich – auf der Erde, auf dem Mond und auf dem Jupiter.",
+  kurz:"Wird in Gramm oder Kilogramm angegeben und ist überall gleich gross.",
+  k:[["Einheit Gramm / Kilogramm","In welcher Einheit gibt man sie an?",["gramm","kilo","kg"," g "]],
+     ["überall gleich (nicht ortsabhängig)","Ändert sie sich auf dem Mond?",["überall","ueberall","gleich","mond","ort"]],
+     ["nicht dasselbe wie Gewichtskraft","Ist sie dasselbe wie das «Gewicht» in der Physik?",["gewichtskraft","nicht","newton"]]]},
+ {t:"Newton (N)", ch:"5.2",
+  def:"Newton ist die Einheit der Kraft. Benannt ist sie nach dem englischen Naturforscher Isaac Newton. Eine 100-g-Tafel Schokolade hat auf der Erde eine Gewichtskraft von etwa 1 N.",
+  kurz:"Einheit der Kraft; eine 100-g-Tafel Schokolade hat auf der Erde etwa 1 davon.",
+  k:[["Einheit der Kraft","Wofür ist es die Einheit?",["einheit","kraft"]],
+     ["Beispiel: 100 g ≈ 1 N","Wie viel Masse hat auf der Erde etwa 1 N Gewichtskraft?",["100","schoko","tafel"]],
+     ["nach Isaac Newton benannt","Nach wem ist sie benannt?",["isaac","forscher","physiker","englisch"]]]},
+ {t:"Kraftmesser", ch:"5.2",
+  def:"Ein Kraftmesser ist ein Messgerät, mit dem man Kräfte in Newton messen kann. Er enthält eine Feder, die sich umso mehr dehnt, je grösser die Kraft ist.",
+  kurz:"Messgerät mit Feder, das Kräfte in Newton anzeigt.",
+  k:[["Messgerät für Kräfte","Was misst man damit?",["mess","kraft"]],
+     ["zeigt Newton an","In welcher Einheit zeigt es an?",["newton"]],
+     ["Feder dehnt sich","Was ist im Innern und was passiert damit?",["feder","dehn","streck"]]]},
+ {t:"Erdbeschleunigung", ch:"5.2",
+  def:"Die Erdbeschleunigung g gibt an, wie stark die Erde Körper anzieht. Sie beträgt etwa 10 N/kg (genau 9.81). Mit ihr berechnet man die Gewichtskraft: F_G = m · g.",
+  kurz:"Beträgt auf der Erde etwa 10 N/kg; damit rechnet man F_G = m · g.",
+  k:[["Formelzeichen g","Welchen Buchstaben hat sie?",[" g ","g="," g,","g ="]],
+     ["etwa 10 N/kg (9.81)","Wie gross ist sie ungefähr?",["10","9.8","9,8"]],
+     ["F_G = m · g","Wofür braucht man sie bei der Rechnung?",["m · g","m*g","m·g","mal","gewichtskraft","berechn"]]]},
+ {t:"Reibungskraft", ch:"5.3",
+  def:"Reibungskräfte wirken immer dann, wenn zwei Körper in Kontakt kommen und auf einen der Körper eine Kraft wirkt. Die Reibungskraft wirkt der antreibenden Kraft entgegen.",
+  kurz:"Wirkt, wenn sich zwei Körper berühren, und ist der antreibenden Kraft entgegengerichtet.",
+  k:[["zwei Körper berühren sich (Kontakt)","Was muss zwischen den Körpern sein?",["kontakt","berühr","beruehr","zwei","oberfläch","boden"]],
+     ["wirkt der antreibenden Kraft entgegen","In welche Richtung wirkt sie?",["entgegen","gegen","bremst","hemm","gegenrichtung"]]]},
+ {t:"Haftreibungskraft", ch:"5.3",
+  def:"Die Haftreibungskraft wirkt, solange sich ein Körper trotz einer Kraft noch nicht bewegt. Sie ist grösser als die Gleitreibungskraft. Darum braucht es am Anfang am meisten Kraft.",
+  kurz:"Wirkt, solange sich der Körper noch nicht bewegt; man braucht am Anfang am meisten Kraft.",
+  k:[["Körper bewegt sich (noch) nicht","Bewegt sich der Körper schon?",["nicht beweg","still","ruh","noch nicht","bevor","anfang"]],
+     ["grösser als die Gleitreibung","Ist sie grösser oder kleiner als die Gleitreibung?",["grösser","groesser","mehr","am meisten","stärker"]]]},
+ {t:"Gleitreibungskraft", ch:"5.3",
+  def:"Die Gleitreibungskraft wirkt, wenn ein Körper über eine Fläche gleitet (z. B. Schlitten, Kiste). Sie ist kleiner als die Haftreibungskraft.",
+  kurz:"Wirkt, wenn ein Körper über eine Fläche rutscht; kleiner als beim Anfahren.",
+  k:[["Körper gleitet / rutscht","Wie bewegt sich der Körper?",["gleit","rutsch","schieb","schleif"]],
+     ["kleiner als die Haftreibung","Ist sie grösser oder kleiner als die Haftreibung?",["kleiner","weniger","geringer"]]]},
+ {t:"Rollreibungskraft", ch:"5.3",
+  def:"Die Rollreibungskraft wirkt, wenn ein Körper rollt (z. B. Rad, Rollen). Sie ist meist klein. Sie wird grösser, je mehr sich Reifen verformen (wenig Luft, breite Reifen) und je rauer der Boden ist.",
+  kurz:"Wirkt bei Rädern und Rollen; wird grösser, wenn sich Reifen stark verformen.",
+  k:[["Körper rollt (Rad, Rolle)","Wie bewegt sich der Körper?",["roll","rad","räder","reifen"]],
+     ["meist kleiner als andere Reibung","Ist sie eher gross oder klein?",["klein","weniger","gering","leicht"]],
+     ["hängt von Verformung / Boden ab","Wovon hängt sie ab?",["verform","luft","breit","boden","rau","glatt","druck"]]]},
+ {t:"Kraftpfeil", ch:"5.4",
+  def:"Mit einem Kraftpfeil stellt man eine Kraft dar. Der Anfang zeigt den Angriffspunkt, die Pfeilrichtung die Richtung der Kraft und die Länge die Grösse der Kraft.",
+  kurz:"Zeigt Angriffspunkt, Richtung und Grösse (Länge) einer Kraft.",
+  k:[["Angriffspunkt (Anfang)","Was zeigt der Anfang?",["angriff","anfang","start","ansetz"]],
+     ["Richtung der Kraft","Was zeigt die Spitze?",["richtung"]],
+     ["Länge = Grösse der Kraft","Was bedeutet die Länge?",["läng","laeng","grösse","groesse","stärk","lang"]]]},
+ {t:"Angriffspunkt", ch:"5.4",
+  def:"Der Angriffspunkt ist die Stelle, an der eine Kraft an einem Körper ansetzt. Beim Kraftpfeil ist es der Anfang des Pfeils.",
+  kurz:"Stelle, an der eine Kraft am Körper ansetzt; Anfang des Kraftpfeils.",
+  k:[["Stelle, wo die Kraft ansetzt","Wo genau?",["stelle","punkt","ansetz","wirkt","ort"]],
+     ["Anfang des Kraftpfeils","Wo sieht man ihn beim Pfeil?",["anfang","pfeil","beginn","start"]]]},
+ {t:"Gesamtkraft", ch:"5.4",
+  def:"Die Gesamtkraft fasst alle Kräfte zusammen, die an einem Körper angreifen. Kräfte in gleicher Richtung werden addiert, entgegengesetzte subtrahiert. Ist die Gesamtkraft null, bleibt die Bewegung gleich (Ruhe oder gleichmässig).",
+  kurz:"Ergibt sich aus allen Kräften an einem Körper: gleiche Richtung addieren, entgegengesetzt subtrahieren.",
+  k:[["alle Kräfte an einem Körper zusammen","Was fasst sie zusammen?",["alle","zusammen","summe","mehrere"]],
+     ["gleiche Richtung: addieren","Was macht man bei gleicher Richtung?",["addier","plus","zusammenzähl"]],
+     ["entgegengesetzt: subtrahieren","Und bei entgegengesetzter Richtung?",["subtrah","minus","abzieh"]],
+     ["Null → Bewegung bleibt gleich","Was passiert, wenn sie null ist?",["null","0","gleich","ruhe","aufheb"]]]},
+ {t:"Kräftediagramm", ch:"5.5",
+  def:"Ein Kräftediagramm ist eine Darstellung, in der eine Kraft mit mehreren Komponenten dargestellt wird, z. B. eine schräge Zugkraft mit einer horizontalen und einer vertikalen Komponente.",
+  kurz:"Darstellung, in der eine Kraft mit mehreren Komponenten gezeichnet wird.",
+  k:[["Darstellung / Zeichnung","Was ist es?",["darstell","zeichn","skizz","diagramm","bild"]],
+     ["eine Kraft in Komponenten","Was wird darin gezeigt?",["komponent","teil","zerleg","horizont","vertikal"]]]},
+ {t:"Komponente (einer Kraft)", ch:"5.5",
+  def:"Eine Komponente ist ein Teil einer Kraft in eine bestimmte Richtung, z. B. die horizontale Komponente F_H und die vertikale Komponente F_V. Jede Komponente ist kleiner als die ganze Kraft.",
+  kurz:"Teil einer Kraft in eine bestimmte Richtung, z. B. horizontal oder vertikal.",
+  k:[["Teil einer Kraft","Ist es die ganze Kraft?",["teil","anteil"]],
+     ["in eine bestimmte Richtung (horizontal / vertikal)","In welche Richtungen zerlegt man oft?",["horizont","vertikal","waag","senk","richtung"]],
+     ["kleiner als die ganze Kraft","Grösser oder kleiner als die Kraft?",["kleiner"]]]},
+ {t:"Kräfteparallelogramm", ch:"5.5",
+  def:"Wirken zwei Kräfte in unterschiedliche Richtungen, ergänzt man ihre Kraftpfeile zu einem Parallelogramm. Die Diagonale ist die Gesamtkraft. Je grösser der Winkel zwischen den Kräften, desto kleiner die Gesamtkraft.",
+  kurz:"Zwei Kraftpfeile werden zu einem Parallelenviereck ergänzt; die Diagonale ist die Gesamtkraft.",
+  k:[["zwei Kräfte in verschiedene Richtungen","Wie viele Kräfte, in welche Richtung?",["zwei","2","verschieden","unterschiedl","winkel"]],
+     ["zu einem Parallelogramm ergänzen","Welche Figur zeichnet man?",["parallel","viereck","ergänz","verschieb"]],
+     ["Diagonale = Gesamtkraft","Wo ist die Gesamtkraft?",["diagonal"]]]},
+ {t:"Kraft und Gegenkraft", ch:"5.6",
+  def:"Kräfte treten immer paarweise auf: Übt Körper A auf Körper B eine Kraft aus, so wirkt eine gleich grosse, aber entgegengesetzte Kraft von B auf A. Weil sie an verschiedenen Körpern angreifen, heben sie sich nicht auf.",
+  kurz:"Kräfte treten immer paarweise auf: gleich gross, entgegengesetzt, an zwei verschiedenen Körpern.",
+  k:[["immer paarweise","Kommt eine Kraft allein vor?",["paar","zwei","immer","gegenseitig"]],
+     ["gleich gross","Wie gross sind die beiden Kräfte?",["gleich gross","gleich stark","gleich"]],
+     ["entgegengesetzt gerichtet","In welche Richtungen wirken sie?",["entgegen","gegen","umgekehrt"]],
+     ["an verschiedenen Körpern (heben sich nicht auf)","Greifen sie am gleichen Körper an?",["verschied","andere","a auf b","b auf a","nicht auf","zwei körper"]]]},
+ {t:"Schiefe Ebene", ch:"5.7",
+  def:"Eine schiefe Ebene ist eine Rampe. Wer eine Last auf einer schiefen Ebene hochschiebt, braucht weniger Kraft als beim senkrechten Hochheben, muss aber einen längeren Weg zurücklegen. Je flacher, desto weniger Kraft.",
+  kurz:"Rampe: weniger Kraft als beim Hochheben, dafür ein längerer Weg.",
+  k:[["Rampe","Wie sieht sie aus?",["rampe","schräg","steig","hang"]],
+     ["weniger Kraft","Was spart man?",["weniger kraft","kraft spar","weniger","leichter"]],
+     ["längerer Weg","Was ist der «Preis» dafür?",["läng","laeng","weg","strecke","weiter"]]]},
+ {t:"Normalkraft", ch:"5.7",
+  def:"Die Normalkraft ist die Kraft, die eine Unterlage (z. B. eine Rampe) auf einen Körper ausübt. Sie wirkt immer senkrecht zur Oberfläche.",
+  kurz:"Kraft der Unterlage auf einen Körper; wirkt immer senkrecht zur Oberfläche.",
+  k:[["Kraft der Unterlage / Oberfläche","Wer übt sie aus?",["unterlage","oberfläch","boden","rampe","fläche"]],
+     ["senkrecht zur Oberfläche","In welche Richtung wirkt sie?",["senkrecht","90","rechtwinklig","rechten winkel"]]]},
+ {t:"Hangabtriebskraft", ch:"5.7",
+  def:"Die Hangabtriebskraft ist die Gesamtkraft aus Gewichtskraft und Normalkraft auf einer schiefen Ebene. Sie zieht den Körper die Ebene hinunter. Je steiler die Ebene und je schwerer der Körper, desto grösser ist sie.",
+  kurz:"Zieht einen Körper auf einer Rampe nach unten; Gesamtkraft aus Gewichts- und Normalkraft.",
+  k:[["Gesamtkraft aus Gewichtskraft und Normalkraft","Aus welchen Kräften setzt sie sich zusammen?",["gewichtskraft","normalkraft","gesamt"]],
+     ["zieht hangabwärts","Wohin zieht sie den Körper?",["hinunter","runter","abwärts","abwaerts","nach unten","hang"]],
+     ["steiler / schwerer → grösser","Wovon hängt ihre Grösse ab?",["steil","schwer","winkel","neigung"]]]},
+ {t:"Hebel", ch:"5.7",
+  def:"Ein Hebel ist ein starrer Körper, der sich um einen Drehpunkt drehen kann. Mit einem langen Kraftarm braucht man weniger Kraft. Beispiele: Zange, Nussknacker, Schere, Türklinke.",
+  kurz:"Starrer Körper, der sich um einen Drehpunkt dreht und Kraft sparen hilft (Zange, Schere).",
+  k:[["dreht sich um einen Drehpunkt","Worum dreht er sich?",["drehpunkt","dreh","achse"]],
+     ["spart Kraft (langer Kraftarm)","Wozu nützt er?",["kraft","spar","weniger","leichter"]],
+     ["Beispiel aus dem Alltag","Nenne ein Werkzeug.",["zange","schere","nuss","klinke","wippe","brechstange","schubkarre","flaschenöffner"]]]},
+ {t:"Drehpunkt", ch:"5.7",
+  def:"Der Drehpunkt ist die Stelle, um die sich ein Hebel dreht. Von ihm aus misst man Kraftarm und Lastarm.",
+  kurz:"Stelle, um die sich ein Hebel dreht; von hier misst man Kraft- und Lastarm.",
+  k:[["Stelle, um die sich der Hebel dreht","Was macht der Hebel dort?",["dreh"]],
+     ["Ausgangspunkt für Kraft- und Lastarm","Was misst man von dort aus?",["kraftarm","lastarm","arm","mess"]]]},
+ {t:"Lastarm", ch:"5.7",
+  def:"Der Lastarm ist die Strecke vom Drehpunkt bis zu dem Punkt, an dem die «Last» angreift – z. B. beim Nussknacker bis zur Mitte der Nuss.",
+  kurz:"Strecke vom Drehpunkt bis zu dem Punkt, an dem die Last angreift.",
+  k:[["Strecke ab Drehpunkt","Wo beginnt die Strecke?",["drehpunkt"]],
+     ["bis zur Last","Wo endet sie?",["last","nuss","gegenstand"]]]},
+ {t:"Kraftarm", ch:"5.7",
+  def:"Der Kraftarm ist die Strecke vom Drehpunkt bis zu dem Punkt, an dem die Kraft am Hebel angreift – z. B. dort, wo die Finger drücken.",
+  kurz:"Strecke vom Drehpunkt bis zu dem Punkt, an dem man mit der Hand drückt oder zieht.",
+  k:[["Strecke ab Drehpunkt","Wo beginnt die Strecke?",["drehpunkt"]],
+     ["bis dort, wo die Kraft angreift","Wo endet sie?",["kraft","hand","finger","drück","drueck","angreif"]]]},
+ {t:"Zweiseitiger Hebel", ch:"5.7",
+  def:"Bei einem zweiseitigen Hebel liegen Kraftarm und Lastarm auf zwei verschiedenen Seiten des Drehpunkts, z. B. bei der Beisszange oder der Schere.",
+  kurz:"Kraftarm und Lastarm liegen auf verschiedenen Seiten des Drehpunkts (Beisszange).",
+  k:[["Kraft- und Lastarm auf zwei Seiten","Wo liegen die beiden Arme?",["zwei seit","beiden seit","verschiedene seit","gegenüber","links","beidseit"]],
+     ["Beispiel: Beisszange, Schere, Wippe","Nenne ein Beispiel.",["zange","schere","wippe"]]]},
+ {t:"Einseitiger Hebel", ch:"5.7",
+  def:"Bei einem einseitigen Hebel liegen Kraftarm und Lastarm auf derselben Seite des Drehpunkts, z. B. beim Nussknacker.",
+  kurz:"Kraftarm und Lastarm liegen auf derselben Seite des Drehpunkts (Nussknacker).",
+  k:[["Kraft- und Lastarm auf derselben Seite","Wo liegen die beiden Arme?",["gleiche","selbe","derselben","einer seite"]],
+     ["Beispiel: Nussknacker","Nenne ein Beispiel.",["nuss","schubkarre","knoblauch","flaschenöffner"]]]},
+ {t:"Flaschenzug", ch:"5.7",
+  def:"Ein Flaschenzug besteht aus Rollen und einem Seil. Die Last hängt an mehreren Tragseilen und wird auf sie verteilt. Bei zwei Tragseilen braucht man nur noch die Hälfte der Kraft.",
+  kurz:"Rollen und Seil; die Last wird auf mehrere Tragseile verteilt, darum braucht es weniger Kraft.",
+  k:[["Rollen und Seil","Woraus besteht er?",["roll","seil"]],
+     ["Last auf mehrere Tragseile verteilt","Was passiert mit der Last?",["verteil","tragseil","mehrere seil"]],
+     ["weniger Kraft (z. B. halb so viel)","Was spart man?",["hälfte","haelfte","halb","weniger","spar"]]]},
+ {t:"Lose Rolle", ch:"5.7",
+  def:"Die lose Rolle hängt im Seil und bewegt sich mit der Last nach oben. Sie hängt an zwei Tragseilen.",
+  kurz:"Rolle, die im Seil hängt und sich zusammen mit der Last bewegt.",
+  k:[["hängt im Seil","Wo ist sie befestigt?",["seil","hängt","haengt"]],
+     ["bewegt sich mit der Last","Bewegt sie sich?",["beweg","mit der last","hoch","oben"]]]},
+ {t:"Umlenkrolle", ch:"5.7",
+  def:"Die Umlenkrolle ist fest (z. B. an der Decke) montiert. Sie bewegt sich nicht mit und ändert nur die Richtung des Seils.",
+  kurz:"Fest montierte Rolle, die nur die Richtung des Seils ändert.",
+  k:[["fest montiert (Decke)","Wo ist sie?",["fest","decke","montiert","befestigt"]],
+     ["ändert die Richtung des Seils","Was macht sie?",["richtung","umlenk"]]]},
+ {t:"Hebelgesetz (Zusatz)", ch:"5.7",
+  def:"Ein Hebel ist im Gleichgewicht, wenn Kraft mal Kraftarm gleich Last mal Lastarm ist: F₁ · a₁ = F₂ · a₂. Doppelt so langer Kraftarm → halbe Kraft.",
+  kurz:"Gleichgewicht, wenn Kraft · Kraftarm = Last · Lastarm.",
+  k:[["Kraft · Kraftarm = Last · Lastarm","Welche Produkte sind gleich?",["mal","·","*","produkt","kraftarm","lastarm"]],
+     ["Gleichgewicht","Wann gilt es?",["gleichgewicht","balance","waag"]],
+     ["längerer Kraftarm → weniger Kraft","Was bringt ein längerer Kraftarm?",["läng","laeng","weniger","halb","doppelt"]]]},
+ {t:"Arbeit", ch:"5.8",
+  def:"Arbeit wird verrichtet, wenn eine Kraft auf einen Körper wirkt und diese Kraft entlang des Wegs wirkt, auf dem sich der Körper bewegt. Arbeit = Kraft · Weg (W = F · s). Einheit: Joule (J) = Newtonmeter (Nm).",
+  kurz:"Wird verrichtet, wenn eine Kraft entlang des Wegs wirkt: W = F · s.",
+  k:[["Kraft wirkt entlang des Wegs","Wann wird sie verrichtet?",["entlang","weg","richtung","bewegt"]],
+     ["W = F · s","Wie berechnet man sie?",["f · s","f*s","f·s","kraft mal weg","kraft · weg","kraft*weg"]],
+     ["Einheit Joule (Nm)","In welcher Einheit?",["joule","nm","newtonmeter"]]]},
+ {t:"Energie", ch:"5.8",
+  def:"Energie ist eine Eigenschaft von Körpern: Ohne Energie kann sich nichts verändern. Energie beschreibt den Zustand eines Systems; verrichtete Arbeit überträgt Energie. Einheit: Joule (J).",
+  kurz:"Eigenschaft von Körpern; ohne sie kann sich nichts verändern. Wird in Joule angegeben.",
+  k:[["Eigenschaft von Körpern / Zustand","Ist es ein Vorgang oder ein Zustand?",["eigenschaft","zustand","gespeichert","steckt"]],
+     ["ohne sie keine Veränderung","Was geht ohne sie nicht?",["veränder","veraender","nichts","bewegen","wachsen"]],
+     ["Einheit Joule","In welcher Einheit?",["joule"]]]},
+ {t:"System", ch:"5.8",
+  def:"Als System bezeichnet man in der Physik einen Bereich, der von der Umgebung abgegrenzt ist, z. B. ein Pfeil, ein Stromkreis oder ein Mensch.",
+  kurz:"Bereich, der von der Umgebung abgegrenzt ist (z. B. Bogen und Sehne).",
+  k:[["abgegrenzter Bereich","Was ist es?",["bereich","abgegrenzt","grenz","teil"]],
+     ["von der Umgebung getrennt","Wovon ist er abgegrenzt?",["umgebung","rest","aussen"]]]},
+ {t:"Hubarbeit", ch:"5.8",
+  def:"Hubarbeit wird verrichtet, wenn ein Körper hochgehoben wird. Dadurch wird seine Lageenergie grösser.",
+  kurz:"Wird beim Hochheben verrichtet; die Lageenergie wird grösser.",
+  k:[["Hochheben","Was macht man mit dem Körper?",["hoch","heb","anheb","nach oben"]],
+     ["Lageenergie nimmt zu","Welche Energie wird grösser?",["lage"]]]},
+ {t:"Beschleunigungsarbeit", ch:"5.8",
+  def:"Beschleunigungsarbeit wird verrichtet, wenn ein Körper schneller wird. Dadurch wird seine Bewegungsenergie grösser.",
+  kurz:"Wird verrichtet, wenn ein Körper schneller wird; die Bewegungsenergie wird grösser.",
+  k:[["Körper wird schneller","Was passiert mit dem Tempo?",["schnell","beschleun","tempo","geschwind"]],
+     ["Bewegungsenergie nimmt zu","Welche Energie wird grösser?",["bewegungsenergie","bewegung"]]]},
+ {t:"Spannarbeit", ch:"5.8",
+  def:"Spannarbeit wird verrichtet, wenn ein Körper gedehnt oder gespannt wird (z. B. Feder, Trampolin, Bogensehne). Dadurch erhält er Spannenergie.",
+  kurz:"Wird verrichtet, wenn etwas gedehnt wird (Feder, Trampolin); es erhält Spannenergie.",
+  k:[["dehnen / spannen","Was macht man mit dem Körper?",["dehn","spann","zieh","feder","trampolin","sehne","gummi"]],
+     ["Spannenergie nimmt zu","Welche Energie bekommt er?",["spannenergie","spann"]]]},
+ {t:"Joule (J)", ch:"5.8",
+  def:"Joule ist die Einheit der Energie und der Arbeit. 1 J = 1 Nm. Mit 1 J kann man eine 100-g-Tafel Schokolade 1 m hochheben.",
+  kurz:"Einheit von Energie und Arbeit; 1 davon entspricht 1 Nm.",
+  k:[["Einheit von Energie und Arbeit","Wofür ist es die Einheit?",["energie","arbeit","einheit"]],
+     ["1 J = 1 Nm","Was ist 1 J in Newton und Meter?",["nm","newtonmeter","newton","meter"]]]},
+ {t:"Leistung", ch:"5.9",
+  def:"Die Leistung gibt an, wie viel Arbeit in einer bestimmten Zeit verrichtet oder wie viel Energie in einer bestimmten Zeit umgewandelt wird: P = W / t. Einheit: Watt (W).",
+  kurz:"Gibt an, wie viel Arbeit pro Zeit verrichtet wird: P = W / t.",
+  k:[["Arbeit bzw. Energie pro Zeit","Was setzt man ins Verhältnis?",["zeit","pro","sekunde","schnell"]],
+     ["P = W / t","Wie berechnet man sie?",["w / t","w/t","arbeit durch zeit","arbeit geteilt","energie durch"]],
+     ["Einheit Watt","In welcher Einheit?",["watt"]]]},
+ {t:"Watt (W)", ch:"5.9",
+  def:"Watt ist die Einheit der Leistung, benannt nach dem schottischen Erfinder James Watt. 1 W = 1 J pro Sekunde. Ein menschliches Herz leistet etwa 15 W.",
+  kurz:"Einheit der Leistung; 1 davon bedeutet 1 Joule pro Sekunde.",
+  k:[["Einheit der Leistung","Wofür ist es die Einheit?",["leistung","einheit"]],
+     ["1 W = 1 J/s","Was ist 1 W in Joule und Sekunden?",["joule","sekunde","j/s","pro s"]]]}
+];
+TERMS.forEach((x,i)=>x.i=i);
+
+// Grössen (Reihenfolge = Code)
+const Q = [
+ {g:"Kraft", z:"F", zh:"F", e:"Newton", ez:"N", fact:"F kommt vom englischen Wort «force»."},
+ {g:"Gewichtskraft", z:"F_G", zh:"F<sub>G</sub>", e:"Newton", ez:"N", fact:"Die Gewichtskraft ist eine Kraft – darum ebenfalls Newton."},
+ {g:"Masse", z:"m", zh:"m", e:"Kilogramm", ez:"kg", fact:"Masse in kg, Gewichtskraft in N – nicht verwechseln!"},
+ {g:"Erdbeschleunigung", z:"g", zh:"g", e:"Newton pro Kilogramm", ez:"N/kg", fact:"g ≈ 10 N/kg (genau 9.81). Achtung: g ist hier kein Gramm!"},
+ {g:"Weg (Strecke)", z:"s", zh:"s", e:"Meter", ez:"m", fact:"Falle: Formelzeichen s (Weg) – Einheit s (Sekunde)."},
+ {g:"Zeit", z:"t", zh:"t", e:"Sekunde", ez:"s", fact:"t kommt vom lateinischen «tempus»."},
+ {g:"Arbeit", z:"W", zh:"W", e:"Joule", ez:"J", fact:"W kommt vom englischen «work». Falle: W (Arbeit) ≠ W (Watt)!"},
+ {g:"Energie", z:"E", zh:"E", e:"Joule", ez:"J", fact:"Energie und Arbeit haben dieselbe Einheit: Joule."},
+ {g:"Leistung", z:"P", zh:"P", e:"Watt", ez:"W", fact:"P kommt vom englischen «power». Die Einheit Watt ist nach James Watt benannt."}
+];
+const FORMULAS = [
+ {g:"Gewichtskraft", ok:"F<sub>G</sub> = m · g", wrong:["F<sub>G</sub> = m / g","F<sub>G</sub> = m + g","F<sub>G</sub> = g / m"]},
+ {g:"Arbeit", ok:"W = F · s", wrong:["W = F / s","W = P · F","W = s / F"]},
+ {g:"Leistung", ok:"P = W / t", wrong:["P = W · t","P = t / W","P = F · t"]}
+];
+
+/* ================= ZUSTAND ================= */
+const KEY="bt-natech8-k5-v1";
+const blank=()=>({v:1, chap:CHAPTERS.map(c=>c.id), z:TERMS.map(()=>0), d:TERMS.map(()=>0), q:Q.map(()=>0), defs:{}, stats:{zOk:0,zTry:0,qOk:0,qTry:0}});
+let S=load();
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.v===1) return fix(s);}catch(e){} return blank(); }
+function fix(s){ const b=blank(); for(const k of ["z","d"]) b[k]=TERMS.map((_,i)=>clampBox(s[k]&&s[k][i])); b.q=Q.map((_,i)=>clampBox(s.q&&s.q[i]));
+  b.chap=Array.isArray(s.chap)?s.chap.filter(c=>CHAPTERS.some(x=>x.id===c)):b.chap; b.defs=(s.defs&&typeof s.defs==="object")?s.defs:{}; b.stats=Object.assign(b.stats,s.stats||{}); return b; }
+function clampBox(n){ n=Number(n)||0; return Math.max(0,Math.min(4,Math.round(n))); }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+/* ================= HILFEN ================= */
+const $=s=>document.querySelector(s);
+const el=(tag,attrs={},html)=>{ const e=document.createElement(tag); for(const[k,v] of Object.entries(attrs)){ if(k==="class") e.className=v; else if(k.startsWith("on")) e.addEventListener(k.slice(2),v); else e.setAttribute(k,v);} if(html!=null) e.innerHTML=html; return e; };
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const chapOf=id=>CHAPTERS.find(c=>c.id===id);
+const norm=s=>" "+String(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/\s+/g," ")+" ";
+const fmt=s=>esc(s).replace(/F_G/g,"F<sub>G</sub>").replace(/F_H/g,"F<sub>H</sub>").replace(/F_V/g,"F<sub>V</sub>");
+function toast(msg){ const t=el("div",{class:"toast",role:"status"},esc(msg)); document.body.appendChild(t); setTimeout(()=>t.remove(),2200); }
+function activeTerms(){ return TERMS.filter(t=>S.chap.includes(t.ch)); }
+function pickWeighted(list,boxArr,n,avoid){
+  const pool=list.filter(t=>t.i!==avoid); const out=[]; const tmp=pool.slice();
+  while(out.length<n&&tmp.length){ const w=tmp.map(t=>Math.pow(5-boxArr[t.i],2)+0.3); let r=Math.random()*w.reduce((a,b)=>a+b,0); let k=0; while(r>w[k]){r-=w[k];k++;} out.push(tmp.splice(Math.min(k,tmp.length-1),1)[0]); }
+  return out;
+}
+async function copyText(txt){ try{ await navigator.clipboard.writeText(txt); return true; }catch(e){ const ta=el("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} ta.remove(); return ok; } }
+function download(name,text,type){ const b=new Blob([text],{type}); const a=el("a",{href:URL.createObjectURL(b),download:name}); document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); }
+
+/* ================= KAPITELWAHL ================= */
+function renderChips(){
+  const box=$("#chips"); box.innerHTML="";
+  CHAPTERS.forEach(c=>{
+    const on=S.chap.includes(c.id);
+    box.appendChild(el("button",{class:"chip","aria-pressed":on?"true":"false",title:c.name,onclick:()=>{ S.chap=on?S.chap.filter(x=>x!==c.id):[...S.chap,c.id]; save(); renderChips(); refresh(); }},
+      `<span class="dot" style="background:${c.c}"></span>${c.id}<span class="nm"> ${esc(c.name)}</span>`));
+  });
+}
+$("#allOn").onclick=()=>{S.chap=CHAPTERS.map(c=>c.id);save();renderChips();refresh();};
+$("#allOff").onclick=()=>{S.chap=[];save();renderChips();refresh();};
+
+/* ================= TABS ================= */
+let tab="zuordnen";
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab;
+  document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x===b?"true":"false"));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("hidden",s.id!=="tab-"+tab)); refresh(true); });
+$("#btnSave").onclick=()=>document.querySelector('nav.tabs button[data-tab="stand"]').click();
+function refresh(fromTab){
+  if(tab==="zuordnen" && (!fromTab||!M.terms.length)) newMatch();
+  if(tab==="definieren" && (!fromTab||D.cur==null)) nextDef();
+  if(tab==="groessen" && (!fromTab||!G.card)) nextQ();
+  if(tab==="glossar") renderGlossar();
+  if(tab==="export") renderExport();
+  if(tab==="stand") renderStand();
+}
+
+/* ================= ① ZUORDNEN ================= */
+const M={terms:[],sel:null,done:0,errors:0,firstTry:new Set()};
+function newMatch(){
+  const act=activeTerms(); $("#mDone").classList.add("hidden");
+  const tBox=$("#mTerms"), dBox=$("#mDefs"); tBox.innerHTML=""; dBox.innerHTML="";
+  if(act.length<2){ M.terms=[]; tBox.innerHTML='<div class="feedback">Wähle oben Unterkapitel mit mindestens 2 Begriffen aus.</div>'; $("#mScore").textContent=""; return; }
+  M.terms=pickWeighted(act,S.z,Math.min(5,act.length)); M.sel=null; M.done=0; M.errors=0; M.firstTry=new Set(M.terms.map(t=>t.i));
+  M.terms.forEach(t=>tBox.appendChild(el("button",{class:"card term","data-i":t.i,onclick:e=>selTerm(e.currentTarget)},esc(t.t))));
+  shuffle(M.terms).forEach(t=>dBox.appendChild(el("button",{class:"card","data-i":t.i,onclick:e=>selDef(e.currentTarget)},fmt(t.kurz))));
+  updMScore();
+}
+function updMScore(){ $("#mScore").textContent=`${M.done} / ${M.terms.length} richtig`; }
+function selTerm(b){ if(b.classList.contains("done")) return; document.querySelectorAll("#mTerms .card").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); M.sel=+b.dataset.i; }
+function selDef(b){
+  if(b.classList.contains("done")) return;
+  if(M.sel==null){ toast("Tippe zuerst links einen Begriff an."); return; }
+  const i=+b.dataset.i, tb=document.querySelector(`#mTerms .card[data-i="${M.sel}"]`);
+  S.stats.zTry++;
+  if(i===M.sel){
+    b.classList.add("done"); tb.classList.remove("sel"); tb.classList.add("done"); b.disabled=tb.disabled=true;
+    S.z[i]=M.firstTry.has(i)?Math.min(4,S.z[i]+1):Math.max(0,S.z[i]-1); S.stats.zOk++; M.done++; M.sel=null; save(); updMScore();
+    if(M.done===M.terms.length){ const f=$("#mDone"); f.classList.remove("hidden"); f.innerHTML=M.errors===0?"<strong>Perfekt!</strong> Alles auf Anhieb richtig. ":"<strong>Geschafft!</strong> "+M.errors+" Fehlversuch"+(M.errors===1?"":"e")+". ";
+      f.appendChild(el("button",{class:"btn small",onclick:newMatch},"Nächste Runde ↻")); }
+  } else {
+    M.errors++; M.firstTry.delete(M.sel); b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); save();
+  }
+}
+$("#mNew").onclick=newMatch;
+
+/* ================= ② DEFINIEREN ================= */
+const D={cur:null,shown:false};
+function nextDef(){
+  const act=activeTerms();
+  $("#dCard").classList.toggle("hidden",!act.length); $("#dEmpty").classList.toggle("hidden",!!act.length);
+  if(!act.length){ D.cur=null; return; }
+  const t=pickWeighted(act,S.d,1,act.length>1?D.cur:undefined)[0]; D.cur=t.i; D.shown=false;
+  const c=chapOf(t.ch);
+  $("#dTag").textContent=c.id+" "+c.name; $("#dTag").style.background=c.c;
+  $("#dBox").textContent=boxLabel(S.d[t.i]);
+  $("#dTerm").textContent=t.t; $("#dText").value=(S.defs[t.i]&&S.defs[t.i].txt)||"";
+  $("#dTips").classList.add("hidden"); $("#dResult").classList.add("hidden"); $("#dShow").disabled=false;
+}
+function boxLabel(b){ return ["neu","1× gewusst","2× gewusst","3× gewusst","sitzt!"][b]; }
+const nk=w=>String(w).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+function hits(t,txt){ const n=" "+nk(txt).replace(/[.,;:!?](\s|$)/g," $1").replace(/[()«»"„“]/g," ").replace(/\s+/g," ")+" "; return t.k.map(k=>k[2].some(w=>n.includes(nk(w)))); }
+$("#dTip").onclick=()=>{
+  const t=TERMS[D.cur], txt=$("#dText").value.trim(), box=$("#dTips");
+  if(!txt){ box.innerHTML="<strong>Tipp:</strong> Überlege dir diese Fragen:<ul>"+t.k.map(k=>"<li>"+esc(k[1])+"</li>").join("")+"</ul>"; }
+  else { const h=hits(t,txt); const miss=t.k.filter((_,j)=>!h[j]);
+    box.innerHTML= miss.length? "<strong>Tipp:</strong> Denk noch an diese Fragen:<ul>"+miss.map(k=>"<li>"+esc(k[1])+"</li>").join("")+"</ul>"
+      : "<strong>Sieht vollständig aus!</strong> Vergleiche jetzt mit der Musterlösung."; }
+  box.classList.remove("hidden");
+};
+$("#dShow").onclick=()=>{
+  const t=TERMS[D.cur], txt=$("#dText").value.trim();
+  if(txt.length<3){ toast("Schreib zuerst deine eigene Definition."); $("#dText").focus(); return; }
+  S.defs[t.i]={txt, at:new Date().toISOString().slice(0,10)}; save();
+  $("#dModel").innerHTML=fmt(t.def);
+  const h=hits(t,txt), box=$("#dChecks"); box.innerHTML="";
+  t.k.forEach((k,j)=>{ const id="ck"+j; box.appendChild(el("label",{class:"check",for:id},
+    `<input type="checkbox" id="${id}" ${h[j]?"checked":""}><span>${fmt(k[0])}${h[j]?'<span class="auto">erkannt?</span>':""}</span>`)); });
+  $("#dResult").classList.remove("hidden"); $("#dTips").classList.add("hidden"); D.shown=true;
+  $("#dResult").scrollIntoView({behavior:"smooth",block:"start"});
+};
+document.querySelectorAll("#dResult .rate .btn").forEach(b=>b.onclick=()=>{
+  const r=+b.dataset.rate, i=D.cur;
+  S.d[i]= r===2?Math.min(4,S.d[i]+1): r===1?S.d[i]: Math.max(0,S.d[i]-1);
+  if(S.defs[i]) S.defs[i].rate=r; save(); nextDef(); window.scrollTo({top:$("#tab-definieren").offsetTop-10,behavior:"smooth"});
+});
+$("#dSkip").onclick=nextDef;
+$("#dText").addEventListener("input",()=>{ const t=TERMS[D.cur]; if(!t) return; const v=$("#dText").value; if(v.trim()){ S.defs[t.i]=Object.assign(S.defs[t.i]||{}, {txt:v.trim(), at:new Date().toISOString().slice(0,10)}); save(); } });
+
+/* ================= ③ GRÖSSEN ================= */
+const G={card:null,ok:0,n:0};
+function nextQ(){
+  const box=$("#gCard"); box.innerHTML="";
+  const r=Math.random();
+  if(r<0.18){ return formulaCard(box); }
+  const idx=pickWeighted(Q.map((q,i)=>({i,q})),S.q,1)[0].i, q=Q[idx];
+  const type=["g","z","e"][Math.floor(Math.random()*3)];
+  G.card={idx,type,steps:[],good:true};
+  const lab={g:"Grösse",z:"Formelzeichen",e:"Einheit"};
+  const shown= type==="g"? esc(q.g) : type==="z"? q.zh : `${esc(q.e)} (${esc(q.ez)})`;
+  box.innerHTML=`<div class="qlabel">Gegeben: ${lab[type]}</div><div class="qbig">${shown}</div>`;
+  const steps=["g","z","e"].filter(s=>s!==type);
+  const panel=el("div"); box.appendChild(panel);
+  const runStep=k=>{
+    if(k>=steps.length) return finishQ(box,q,idx);
+    const s=steps[k], wrap=el("div",{class:"step"},`<strong>Wähle ${s==="g"?"die Grösse":s==="z"?"das Formelzeichen":"die Einheit"}:</strong>`);
+    const opts=el("div",{class:"opts"}); wrap.appendChild(opts); panel.appendChild(wrap);
+    const okVal=val(q,s), correctSet=new Set(Q.filter(x=>sameGiven(x,q,type)).map(x=>val(x,s)));
+    let pool=[...new Set(Q.map(x=>val(x,s)))].filter(v=>!correctSet.has(v));
+    // Fallen bevorzugen
+    const traps={z:{s:["t"],W:["P"],g:["m"],F_G:["F"]},e:{N:["kg"],J:["W"],W:["J"],m:["s"],s:["m"]},g:{}};
+    const pref=(traps[s]&&traps[s][okVal])||[]; pool=shuffle(pool).sort((a,b)=>(pref.includes(b)?1:0)-(pref.includes(a)?1:0));
+    if(s==="e"&&!pool.includes("g")) pool.push("g");
+    const choices=shuffle([okVal,...pool.slice(0,3)]);
+    choices.forEach(v=>opts.appendChild(el("button",{class:"btn",onclick:e=>{
+      const b=e.currentTarget; if(opts.dataset.locked) return;
+      if(correctSet.has(v)){ b.classList.add("ok"); opts.dataset.locked=1; [...opts.children].forEach(x=>x.disabled=true); runStep(k+1); }
+      else { b.classList.add("no"); b.disabled=true; G.card.good=false; }
+    }},show(v,s))));
+  };
+  runStep(0);
+}
+function val(q,s){ return s==="g"?q.g: s==="z"?q.z: q.ez; }
+function show(v,s){ if(s==="z") return v==="F_G"?"F<sub>G</sub>":esc(v); if(s==="e"){ const q=Q.find(x=>x.ez===v); return q?`${esc(q.e)} (${esc(v)})`:(v==="g"?"Gramm (g)":esc(v)); } return esc(v); }
+function sameGiven(x,q,type){ return type==="g"? x.g===q.g : type==="z"? x.z===q.z : x.ez===q.ez; }
+function finishQ(box,q,idx){
+  G.n++; S.stats.qTry++; if(G.card.good){ G.ok++; S.stats.qOk++; S.q[idx]=Math.min(4,S.q[idx]+1);} else S.q[idx]=Math.max(0,S.q[idx]-1); save();
+  const f=el("div",{class:"feedback "+(G.card.good?"good":"badf")},`<strong>${G.card.good?"Richtig!":"Fertig – mit Fehlversuchen."}</strong> ${esc(q.g)} · ${q.zh} · ${esc(q.e)} (${esc(q.ez)})<br><span>💡 ${esc(q.fact)}</span>`);
+  box.appendChild(f); box.appendChild(el("div",{style:"margin-top:12px"})).appendChild(el("button",{class:"btn primary",onclick:nextQ},"Weiter →"));
+  $("#gScore").textContent=`${G.ok} von ${G.n} ohne Fehler`;
+}
+function formulaCard(box){
+  const f=FORMULAS[Math.floor(Math.random()*FORMULAS.length)]; G.card={formula:true,good:true};
+  box.innerHTML=`<div class="qlabel">Formel</div><div class="qbig" style="font-size:30px">Wie berechnet man die ${esc(f.g)}?</div>`;
+  const opts=el("div",{class:"opts"}); box.appendChild(opts);
+  shuffle([f.ok,...f.wrong]).forEach(v=>opts.appendChild(el("button",{class:"btn",onclick:e=>{
+    const b=e.currentTarget; if(opts.dataset.locked) return;
+    if(v===f.ok){ b.classList.add("ok"); opts.dataset.locked=1; [...opts.children].forEach(x=>x.disabled=true);
+      G.n++; S.stats.qTry++; if(G.card.good){G.ok++;S.stats.qOk++;} save(); $("#gScore").textContent=`${G.ok} von ${G.n} ohne Fehler`;
+      box.appendChild(el("div",{class:"feedback "+(G.card.good?"good":"badf")},`<strong>${G.card.good?"Richtig!":"Jetzt stimmt es."}</strong> ${f.ok}`));
+      box.appendChild(el("div",{style:"margin-top:12px"})).appendChild(el("button",{class:"btn primary",onclick:nextQ},"Weiter →"));
+    } else { b.classList.add("no"); b.disabled=true; G.card.good=false; }
+  }},v)));
+}
+$("#gTable").onclick=()=>{ const b=$("#gTableBox"); const open=b.classList.toggle("hidden"); $("#gTable").textContent=open?"Merktabelle anzeigen":"Merktabelle ausblenden";
+  b.innerHTML='<table class="t"><thead><tr><th>Grösse</th><th>Formelzeichen</th><th>Einheit</th></tr></thead><tbody>'+Q.map(q=>`<tr><td>${esc(q.g)}</td><td><strong>${q.zh}</strong></td><td>${esc(q.e)} (${esc(q.ez)})</td></tr>`).join("")+
+  '</tbody></table><p class="hint">Formeln: F<sub>G</sub> = m · g &nbsp;·&nbsp; W = F · s &nbsp;·&nbsp; P = W / t &nbsp;·&nbsp; 1 J = 1 Nm &nbsp;·&nbsp; 1 W = 1 J/s</p>'; };
+
+/* ================= GLOSSAR / EXPORT ================= */
+function renderGlossar(){ const dl=$("#glossar"); dl.innerHTML="";
+  const act=activeTerms(); if(!act.length){ dl.innerHTML='<div class="feedback">Wähle oben Unterkapitel aus.</div>'; return; }
+  CHAPTERS.filter(c=>S.chap.includes(c.id)).forEach(c=>{ dl.appendChild(el("h3",{},`<span class="tag" style="background:${c.c}">${c.id}</span>${esc(c.name)}`));
+    TERMS.filter(t=>t.ch===c.id).forEach(t=>{ dl.appendChild(el("dt",{},esc(t.t))); dl.appendChild(el("dd",{},fmt(t.def))); }); }); }
+function exportText(){
+  const lines=["Meine Definitionen – NaTech 8, Kapitel 5 (Kräfte, Arbeit und Leistung)",""];
+  CHAPTERS.forEach(c=>{ const ts=TERMS.filter(t=>t.ch===c.id&&S.defs[t.i]&&S.defs[t.i].txt); if(!ts.length) return;
+    lines.push(c.id+" "+c.name); ts.forEach(t=>lines.push("• "+t.t+": "+S.defs[t.i].txt)); lines.push(""); });
+  return lines.join("\n");
+}
+function renderExport(){ const box=$("#eList"); box.innerHTML="";
+  const any=TERMS.some(t=>S.defs[t.i]&&S.defs[t.i].txt);
+  if(!any){ box.innerHTML='<div class="feedback">Du hast noch keine Definitionen geschrieben. Übe zuerst bei «② Selber definieren».</div>'; return; }
+  CHAPTERS.forEach(c=>{ const ts=TERMS.filter(t=>t.ch===c.id&&S.defs[t.i]&&S.defs[t.i].txt); if(!ts.length) return;
+    box.appendChild(el("h3",{},`<span class="tag" style="background:${c.c}">${c.id}</span>${esc(c.name)}`));
+    const dl=el("dl",{class:"gl"}); ts.forEach(t=>{ dl.appendChild(el("dt",{},esc(t.t))); dl.appendChild(el("dd",{},esc(S.defs[t.i].txt))); }); box.appendChild(dl); });
+}
+$("#eCopy").onclick=async()=>toast(await copyText(exportText())?"Kopiert – jetzt z. B. in GoodNotes einfügen.":"Kopieren ging nicht. Markiere den Text von Hand.");
+$("#eTxt").onclick=()=>download("Meine_Definitionen_Kap5.txt",exportText(),"text/plain;charset=utf-8");
+$("#ePrint").onclick=()=>window.print();
+
+/* ================= FORTSCHRITT / CODE / JSON ================= */
+function renderStand(){
+  const bars=$("#bars"); bars.innerHTML="";
+  CHAPTERS.forEach(c=>{ const ts=TERMS.filter(t=>t.ch===c.id); const max=ts.length*8; const got=ts.reduce((a,t)=>a+S.z[t.i]+S.d[t.i],0); const p=Math.round(100*got/max);
+    bars.appendChild(el("div",{class:"bar"},`<span><span class="tag" style="background:${c.c}">${c.id}</span></span><div class="track"><div class="fill" style="width:${p}%"></div></div><strong>${p}%</strong>`)); });
+  const qp=Math.round(100*S.q.reduce((a,b)=>a+b,0)/(Q.length*4));
+  bars.appendChild(el("div",{class:"bar"},`<span><span class="tag">Grössen</span></span><div class="track"><div class="fill" style="width:${qp}%"></div></div><strong>${qp}%</strong>`));
+  $("#sCode").textContent=makeCode();
+}
+const ALPH="0123456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // ohne I und O
+function makeCode(){
+  const digits=[...S.z,...S.d,...S.q]; let n=0n; for(const d of digits) n=n*5n+BigInt(d);
+  let s=""; do{ s=ALPH[Number(n%34n)]+s; n/=34n; }while(n>0n);
+  const sum=[...s].reduce((a,c)=>a+ALPH.indexOf(c),0)%34;
+  s=s+ALPH[sum]; return "K5A-"+s.match(/.{1,4}/g).join("-");
+}
+function readCode(code){
+  let s=code.toUpperCase().replace(/O/g,"0").replace(/I/g,"1").replace(/[^0-9A-Z]/g,"");
+  if(!s.startsWith("K5A")) throw new Error("Der Code muss mit K5A beginnen.");
+  s=s.slice(3); const chk=s.slice(-1); s=s.slice(0,-1);
+  if(!s||[...s].some(c=>ALPH.indexOf(c)<0)) throw new Error("Ungültige Zeichen im Code.");
+  if(ALPH[[...s].reduce((a,c)=>a+ALPH.indexOf(c),0)%34]!==chk) throw new Error("Tippfehler im Code? Die Prüfziffer stimmt nicht.");
+  let n=0n; for(const c of s) n=n*34n+BigInt(ALPH.indexOf(c));
+  const L=TERMS.length*2+Q.length, d=new Array(L).fill(0); for(let i=L-1;i>=0;i--){ d[i]=Number(n%5n); n/=5n; }
+  if(n!==0n) throw new Error("Der Code passt nicht zu diesem Trainer.");
+  return d;
+}
+$("#sCopy").onclick=async()=>toast(await copyText(makeCode())?"Code kopiert.":"Kopieren ging nicht – schreib ihn ab.");
+$("#sLoad").onclick=()=>{ try{ const d=readCode($("#sIn").value); const T=TERMS.length;
+  S.z=d.slice(0,T); S.d=d.slice(T,2*T); S.q=d.slice(2*T); save(); renderStand(); $("#sIn").value=""; toast("Speicherstand geladen ✓"); }catch(e){ toast(e.message); } };
+$("#jSave").onclick=()=>download("Begriffstrainer_Kap5_Speicherstand.json",JSON.stringify(Object.assign({app:"Begriffstrainer NaTech 8 Kap. 5",gespeichert:new Date().toISOString()},S),null,1),"application/json");
+$("#jFile").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const s=JSON.parse(r.result); if(!s||s.v!==1||!Array.isArray(s.z)) throw 0; S=fix(s); save(); renderChips(); renderStand(); toast("Datei geladen ✓"); }catch(_){ toast("Diese Datei ist kein Speicherstand dieses Trainers."); } e.target.value=""; };
+  r.readAsText(f); };
+$("#sReset").onclick=()=>{ if(confirmReset()){ S=blank(); save(); renderChips(); renderStand(); toast("Zurückgesetzt."); } };
+let resetArmed=0; function confirmReset(){ if(Date.now()-resetArmed<4000) return true; resetArmed=Date.now(); toast("Nochmals tippen zum Bestätigen."); return false; }
+
+/* ================= START ================= */
+renderChips(); refresh();
+</script>
+</body>
+</html>
